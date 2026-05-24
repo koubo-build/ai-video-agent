@@ -1,0 +1,67 @@
+{
+  "music_list": [
+    {
+      "id": "tech_01",
+      "name": "科技未来",
+      "category": "tech",
+      "file": "tech_01.mp3",
+      "duration": 60
+    },
+    {
+      "id": "tech_02",
+      "name": "数字脉冲",
+      "category": "tech",
+      "file": "tech_02.mp3",
+      "duration": 45
+    },
+    {
+      "id": "tech_03",
+      "name": "代码之韵",
+      "category": "tech",
+      "file": "tech_03.mp3",
+      "duration": 50
+    },
+    {
+      "id": "emotional_01",
+      "name": "温暖如初",
+      "category": "emotional",
+      "file": "emotional_01.mp3",
+      "duration": 55
+    },
+    {
+      "id": "emotional_02",
+      "name": "思念的河",
+      "category": "emotional",
+      "file": "emotional_02.mp3",
+      "duration": 48
+    },
+    {
+      "id": "emotional_03",
+      "name": "月光信笺",
+      "category": "emotional",
+      "file": "emotional_03.mp3",
+      "duration": 52
+    },
+    {
+      "id": "suspense_01",
+      "name": "暗影追踪",
+      "category": "suspense",
+      "file": "suspense_01.mp3",
+      "duration": 40
+    },
+    {
+      "id": "suspense_02",
+      "name": "谜之序章",
+      "category": "suspense",
+      "file": "suspense_02.mp3",
+      "duration": 35
+    },
+    {
+      "id": "suspense_03",
+      "name": "午夜钟声",
+      "category": "suspense",
+      "file": "suspense_03.mp3",
+      "duration": 45
+    }
+  ]
+}
