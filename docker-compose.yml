@@ -1,0 +1,119 @@
+# ============================================
+# 短视频AI智能体 - Docker Compose 编排文件
+# 包含：后端、前端、Redis、Celery Worker 四个服务
+# ============================================
+
+version: "3.8"
+
+services:
+  # -------------------- 后端服务 --------------------
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: koubo-backend
+    ports:
+      # 映射宿主机 8000 端口到容器 8000 端口
+      - "8000:8000"
+    volumes:
+      # 数据持久化：数据库、上传文件、生成作品等
+      - backend-data:/app/data
+      - backend-outputs:/app/outputs
+    env_file:
+      # 从 .env 文件加载环境变量（API Key 等）
+      - .env
+    environment:
+      # 容器内 Redis 地址（使用 Docker 内部网络域名）
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      redis:
+        condition: service_started
+    restart: unless-stopped
+    networks:
+      - koubo-network
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/docs')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # -------------------- 前端服务 --------------------
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: koubo-frontend
+    ports:
+      # 映射宿主机 80 端口到容器 80 端口
+      - "80:80"
+    depends_on:
+      backend:
+        condition: service_started
+    restart: unless-stopped
+    networks:
+      - koubo-network
+
+  # -------------------- Redis 服务 --------------------
+  # 用于 Celery 任务队列和缓存
+  redis:
+    image: redis:7-alpine
+    container_name: koubo-redis
+    ports:
+      # 映射宿主机 6379 端口（可选，便于调试）
+      - "6379:6379"
+    volumes:
+      # Redis 数据持久化
+      - redis-data:/data
+    # 启用 AOF 持久化，避免容器重启数据丢失
+    command: redis-server --appendonly yes
+    restart: unless-stopped
+    networks:
+      - koubo-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  # -------------------- Celery Worker 服务 --------------------
+  # 异步任务执行器：视频生成、音频处理等耗时任务
+  celery-worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: koubo-celery
+    # 覆盖默认启动命令，改为启动 Celery Worker
+    command: celery -A app.celery_app worker --loglevel=info --concurrency=2
+    volumes:
+      # 与后端共享数据目录
+      - backend-data:/app/data
+      - backend-outputs:/app/outputs
+    env_file:
+      - .env
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      redis:
+        condition: service_started
+    restart: unless-stopped
+    networks:
+      - koubo-network
+
+# -------------------- 数据卷 --------------------
+volumes:
+  # 后端数据（数据库等）
+  backend-data:
+    name: koubo-backend-data
+  # 后端输出（生成的视频、音频等）
+  backend-outputs:
+    name: koubo-backend-outputs
+  # Redis 持久化数据
+  redis-data:
+    name: koubo-redis-data
+
+# -------------------- 网络 --------------------
+networks:
+  koubo-network:
+    name: koubo-network
+    driver: bridge

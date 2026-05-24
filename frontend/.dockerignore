@@ -1,0 +1,43 @@
+# ============================================
+# 前端 .dockerignore
+# 排除不需要进入构建上下文的文件，加速构建
+# ============================================
+
+# 依赖目录（构建时会重新 npm install）
+node_modules/
+
+# 构建产物（构建时会重新 npm run build）
+dist/
+
+# IDE 与编辑器
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 环境配置
+.env
+.env.local
+.env.*.local
+
+# 测试
+coverage/
+
+# Git
+.git/
+.gitignore
+
+# Docker 自身
+Dockerfile
+docker-compose*.yml
+.dockerignore
+nginx.conf
+
+# 文档
+*.md
+LICENSE
+
+# OS 生成的文件
+.DS_Store
+Thumbs.db

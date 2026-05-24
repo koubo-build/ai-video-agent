@@ -1,0 +1,63 @@
+# ============================================
+# 后端 .dockerignore
+# 排除不需要进入镜像的文件，减小构建上下文
+# ============================================
+
+# Python 缓存与虚拟环境
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# 虚拟环境
+venv/
+.venv/
+env/
+
+# IDE 与编辑器
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 测试与覆盖率
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# 环境配置（通过 env_file 注入，不打入镜像）
+.env
+.env.local
+.env.*.local
+
+# 数据库文件（通过 volume 持久化）
+*.db
+*.sqlite3
+
+# 日志文件
+logs/
+*.log
+
+# Git
+.git/
+.gitignore
+
+# Docker 自身
+Dockerfile
+docker-compose*.yml
+.dockerignore
+
+# 文档
+docs/
+*.md
+LICENSE
+
+# OS 生成的文件
+.DS_Store
+Thumbs.db
