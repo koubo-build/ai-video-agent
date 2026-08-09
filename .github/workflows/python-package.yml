@@ -1,0 +1,40 @@
+-名称：设置 Python${{matrix.Python-version}}
+用途:actions/setup-python@v3
+
+名称：Python
+
+python-version: ${{ matrix.python-version }}:
+-姓名：安装依赖项:
+分支：[“主要”]
+  pull_request:
+分支：[“主要”]
+
+运行：|:
+运行'python-m pip install-you we pippy你可以pip:
+
+运行：ubuntu-
+python -m pip install flake8 pytest:
+fail-fast: 用途:actions/setup-python@v3[名称：Python
+$:
+-姓名：安装依赖项[分支：]
+
+“主要”:
+分支：
+“主要”{{matrix.Python-version}}
+运行：|
+#如果存在 Python:Len
+python-version: 运行'python-m pip install-you we pippy你可以 pip{{matrix.python-version}}
+运行：ubuntu-
+python -m pip install flake8 pytest
+$
+名称：Python
+分支：-姓名：安装依赖项[[**][-f所需资源]然后
+分支：[[**]
+运行：ubuntu-
+flake8 . --count --select=E9,F63,F7,F82 --show-source --statisticsfail-fast: 虚假的
+python-版本：[[3.9]，[3.10]，[3.11]]
+#exit-0将所有错误视为警告-mayoto:actions/checkout@v4
+        flake8 . --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
+    - name: Test with pytest
+      run: |
+        pytest
